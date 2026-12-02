@@ -210,16 +210,18 @@ npx quillkit check
 `quillkit render` writes a quill's page to a file with no browser, which suits scripts:
 
 ```sh
-npx quillkit render                    # the example document, as letter.pdf
+npx quillkit render                    # the example document, as ../letter.pdf
 npx quillkit render --blank -f png     # the blank document, one PNG per page
 ```
 
-The native `quillmark` CLI renders and checks the same way, and needs no Node. [Install it](../cli/reference.md#installation), save a document from studio's **Edit source** view as `draft.md`, then from the quill's directory:
+The native `quillmark` CLI renders and checks the same way, and needs no Node. [Install it](../cli/reference.md#installation), save a document from studio's **Edit source** view as `draft.md` beside the `letter/` directory, then from there:
 
 ```sh
-quillmark render . draft.md -o letter.pdf
-quillmark check --strict --regions . draft.md
+quillmark render letter draft.md
+quillmark check --strict --regions letter draft.md
 ```
+
+A render with no `-o` never lands inside the quill directory, and `pack` carries every file in it, so keep documents and renders beside the quill.
 
 `check --regions` lists each field the document fills that no click on the page can reach: a field the plate never prints, or prints without `qm.ink` or `qm.region`. See the [CLI Reference](../cli/reference.md).
 
