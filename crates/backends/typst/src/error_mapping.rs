@@ -183,7 +183,8 @@ mod tests {
     }
 
     fn walk_fixture() -> FileTreeNode {
-        quillmark::tree_from_path(quillmark_fixtures::quills_path("memo")).expect("walk fixture")
+        quillmark::tree_from_path(quillmark_fixtures::quills_path("sample_memo"))
+            .expect("walk fixture")
     }
 
     fn fixture_world() -> QuillWorld {

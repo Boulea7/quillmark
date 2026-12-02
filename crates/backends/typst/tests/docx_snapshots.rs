@@ -249,7 +249,7 @@ const FIXTURES: [&str; 6] = [
     "status_report",
     "table_demo",
     "taro",
-    "memo",
+    "sample_memo",
 ];
 
 #[test]
@@ -290,8 +290,8 @@ fn fixture_taro() {
 }
 
 #[test]
-fn fixture_memo() {
-    fixture("memo");
+fn fixture_sample_memo() {
+    fixture("sample_memo");
 }
 
 macro_rules! plates {
