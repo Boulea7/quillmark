@@ -1212,6 +1212,7 @@ fn settings_xml(doc: &Document) -> Vec<u8> {
         x.close("w:footnotePr");
     }
     x.open("w:compat", &[]);
+    x.empty("w:doNotExpandShiftReturn", &[]);
     x.empty(
         "w:compatSetting",
         &[
