@@ -2357,15 +2357,15 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 
 ## Apache License 2.0
 
-- quillmark-acroform 0.145.1 (https://github.com/birdorbs/quillmark)
-- quillmark-typst 0.145.1 (https://github.com/birdorbs/quillmark)
-- quillmark-cli 0.145.1 (https://github.com/birdorbs/quillmark)
-- quillmark-python 0.145.1
-- quillmark-content 0.145.1 (https://github.com/birdorbs/quillmark)
-- quillmark-core 0.145.1 (https://github.com/birdorbs/quillmark)
-- quillmark 0.145.1 (https://github.com/birdorbs/quillmark)
-- quillmark-docx 0.145.1 (https://github.com/birdorbs/quillmark)
-- quillmark-pdf 0.145.1 (https://github.com/birdorbs/quillmark)
+- quillmark-acroform 0.146.0 (https://github.com/birdorbs/quillmark)
+- quillmark-typst 0.146.0 (https://github.com/birdorbs/quillmark)
+- quillmark-cli 0.146.0 (https://github.com/birdorbs/quillmark)
+- quillmark-python 0.146.0
+- quillmark-content 0.146.0 (https://github.com/birdorbs/quillmark)
+- quillmark-core 0.146.0 (https://github.com/birdorbs/quillmark)
+- quillmark 0.146.0 (https://github.com/birdorbs/quillmark)
+- quillmark-docx 0.146.0 (https://github.com/birdorbs/quillmark)
+- quillmark-pdf 0.146.0 (https://github.com/birdorbs/quillmark)
 - ciborium-io 0.2.2 (https://github.com/enarx/ciborium)
 - ciborium-ll 0.2.2 (https://github.com/enarx/ciborium)
 - ciborium 0.2.2 (https://github.com/enarx/ciborium)
@@ -2582,6 +2582,11 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 - clap 4.6.9 (https://github.com/clap-rs/clap)
 - clap_builder 4.6.7 (https://github.com/clap-rs/clap)
 - clap_derive 4.6.9 (https://github.com/clap-rs/clap)
+- serde_spanned 1.1.3 (https://github.com/toml-rs/toml)
+- toml 1.2.3+spec-1.1.0 (https://github.com/toml-rs/toml)
+- toml_datetime 1.1.3+spec-1.1.0 (https://github.com/toml-rs/toml)
+- toml_parser 1.1.7+spec-1.1.0 (https://github.com/toml-rs/toml)
+- toml_writer 1.2.0+spec-1.1.0 (https://github.com/toml-rs/toml)
 
 ~~~~text
                                  Apache License
@@ -5157,9 +5162,9 @@ limitations under the License.
 - proc-macro-hack 0.5.20+deprecated (https://github.com/dtolnay/proc-macro-hack)
 - rayon-core 1.13.0 (https://github.com/rayon-rs/rayon)
 - rayon 1.12.0 (https://github.com/rayon-rs/rayon)
-- regex-automata 0.4.18 (https://github.com/rust-lang/regex)
-- regex-syntax 0.8.10 (https://github.com/rust-lang/regex)
-- regex 1.12.3 (https://github.com/rust-lang/regex)
+- regex-automata 0.4.19 (https://github.com/rust-lang/regex)
+- regex-syntax 0.8.12 (https://github.com/rust-lang/regex)
+- regex 1.13.2 (https://github.com/rust-lang/regex)
 - roxmltree 0.20.0 (https://github.com/RazrFalcon/roxmltree)
 - roxmltree 0.21.2 (https://github.com/RazrFalcon/roxmltree)
 - scopeguard 1.2.0 (https://github.com/bluss/scopeguard)
@@ -7015,8 +7020,8 @@ limitations under the License.
 
 ## Apache License 2.0
 
-- quillmark-wasm 0.145.1 (https://github.com/birdorbs/quillmark)
-- quillmark-fixtures 0.145.1
+- quillmark-wasm 0.146.0 (https://github.com/birdorbs/quillmark)
+- quillmark-fixtures 0.146.0
 - arraydeque 0.5.1 (https://github.com/andylokandy/arraydeque)
 - codex 0.3.0 (https://github.com/typst/codex)
 - color 0.3.3 (https://github.com/linebender/color)
@@ -8750,6 +8755,7 @@ DEALINGS IN THE SOFTWARE.
 ## MIT License
 
 - winnow 0.7.15 (https://github.com/winnow-rs/winnow)
+- winnow 1.0.4 (https://github.com/winnow-rs/winnow)
 
 ~~~~text
 Permission is hereby granted, free of charge, to any person obtaining

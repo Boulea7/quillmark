@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.146.0 - 2026-12-02
+
+Upgrade path: [0.145 → 0.146](docs/migrations/0.145-to-0.146.md). A card kind, `main` included, takes body prose only where its `Quill.yaml` declares `body:`, and `body.enabled` is a load error: a quill that relied on the default body loads and stops printing its prose until it adds `body:`. `quill.schema` carries a kind's `body` exactly when it takes prose. `render` with no `-o` writes a file that would land inside the quill directory beside that directory instead. The Typst workspace export is a free function, `quillmark::typst::workspace` in Rust and `typstWorkspace(engine, quill, doc)` in the npm package, where it was an `Engine` method. Word export of a two-column paper keeps its title across both columns, its references clickable and its headings numbered, and embeds the fonts it names.
+
+- feat(quill)!: a card has a body only where its kind declares `body:`; `body.enabled` is refused as `quill::invalid_body` (#2665)
+- fix(cli)!: a render with no `-o` never lands inside the quill directory (#2663)
+- refactor!: the Typst workspace export is a free function, not an `Engine` method (#2668)
+- fix(docx): charged-ieee in Word: title across the columns, clickable references, heading numbers, embedded fonts and small caps (#2659)
+- fix(docx): keep a table's column gutter as the cell's right margin, write a colour outside sRGB as sRGB, and keep a justified line that ends in a line break from stretching (#2652)
+- refactor(fixtures): name the memo fixture `sample_memo` (#2652)
+- docs(quills): teach a quill as a directory, and quillkit's `studio`, `pack` and `docs` verbs in place of the quiver (#2661)
+- docs(quills): keep renders and drafts beside the quill, and give `-o` a format (#2666)
+- build(deps): bump taiki-e/install-action, toml 1.2.1 and jsonschema 0.63.1 (#2588, #2532, #2589)
+
 ## v0.145.1 - 2026-12-02
 
 Word export keeps a see-through fill or stroke see-through, and a heading a show rule sets inside a block keeps its Word heading style, so it stays in the navigation pane and a table of contents.
