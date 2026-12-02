@@ -509,7 +509,7 @@ A quill package that must stay publishable without Quillmark vendors `crates/bac
 
 ## Iterating on a Plate
 
-The plate imports a helper Quillmark generates per render, so Typst's own tools cannot compile it from the quill alone. `engine.typstWorkspace(quill, doc)` in the `quillmark` library on npm returns that helper for one document, beside the quill's packages and fonts, as files to write into a directory DIR; `typst watch --root QUILL --package-path DIR/packages --font-path DIR/fonts` then compiles the plate from them, and edits to the plate recompile on save.
+The plate imports a helper Quillmark generates per render, so Typst's own tools cannot compile it from the quill alone. `typstWorkspace(engine, quill, doc)` in the `quillmark` library on npm returns that helper for one document, beside the quill's packages and fonts, as files to write into a directory DIR; `typst watch --root QUILL --package-path DIR/packages --font-path DIR/fonts` then compiles the plate from them, and edits to the plate recompile on save.
 
 Typst reads more of the quill than a render does: any file under `--root`, a
 vendored package's files by their paths, and a package the quill does not
@@ -521,4 +521,4 @@ command also runs the installed `typst`, whose release can differ from the one
 
 ## Exporting a Typst Project
 
-`engine.typstWorkspace(quill, doc, true)` returns one document as a directory Typst compiles alone: the quill's files, its packages and fonts, and the helper holding the document's data as Typst values and its prose as Typst markup. Nothing in it calls Quillmark, so a document is never held by the engine that rendered it. The prose lives in the generated `packages/local/quillmark-helper/` and the plate reads it from there, which is the plate's structure and not that of a hand-written Typst document. Quillmark adds a `form-field` widget to the PDF after Typst compiles, so the export's PDF keeps each widget's space but holds no fillable field.
+`typstWorkspace(engine, quill, doc, { standalone: true })` returns one document as a directory Typst compiles alone: the quill's files, its packages and fonts, and the helper holding the document's data as Typst values and its prose as Typst markup. Nothing in it calls Quillmark, so a document is never held by the engine that rendered it. The prose lives in the generated `packages/local/quillmark-helper/` and the plate reads it from there, which is the plate's structure and not that of a hand-written Typst document. Quillmark adds a `form-field` widget to the PDF after Typst compiles, so the export's PDF keeps each widget's space but holds no fillable field.

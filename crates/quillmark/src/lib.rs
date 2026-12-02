@@ -64,6 +64,8 @@ mod check;
 mod engine;
 mod load;
 mod report;
+#[cfg(feature = "typst")]
+pub mod typst;
 
 pub use check::QuillCheck;
 pub use engine::Engine;

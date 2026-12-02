@@ -11,6 +11,7 @@ import path from 'node:path'
 import vm from 'node:vm'
 import {
   Engine,
+  typstWorkspace,
   DocumentWriter,
   CardWriter,
   DocumentReader,
@@ -1686,10 +1687,10 @@ describe('quillmark: the check and the Typst export', () => {
     const engine = new Engine()
     const quill = makeRuntimeQuill()
     const doc = Document.parse(TEST_MARKDOWN)
-    const ws = await engine.typstWorkspace(quill, doc)
+    const ws = await typstWorkspace(engine, quill, doc)
     expect(ws.plateFile).toBe('plate.typ')
     expect(Object.keys(ws.files).some((p) => p.startsWith('packages/local/quillmark-helper/'))).toBe(true)
-    const standalone = await engine.typstWorkspace(quill, doc, { standalone: true })
+    const standalone = await typstWorkspace(engine, quill, doc, { standalone: true })
     expect(standalone.files['plate.typ']).toBeInstanceOf(Uint8Array)
   }, 120000)
 
