@@ -27,7 +27,7 @@ cargo install quillmark-cli --locked
 
 ## Commands
 
-The native CLI has two commands, `render` and `check`. [quillkit](https://github.com/birdorbs/quillmark-js/tree/main/packages/quillkit) (`npx quillkit`) is the full CLI: it accepts every `quillmark` invocation with the same exit code, report and files, and adds `adopt` and the quiver tools (`init`, `serve`, `build`, `preview`). `quillmark --help` says so.
+The native CLI has two commands, `render` and `check`. [quillkit](https://github.com/birdorbs/quillmark-js/tree/main/packages/quillkit) (`npx quillkit`) is the full CLI: it accepts every `quillmark` invocation with the same exit code, report and files, and adds the authoring tools (`init`, `adopt`, `studio`, `pack`, `build`, `preview`, `docs`). `quillmark --help` says so.
 
 Each command takes a quill as its directory, the one holding `Quill.yaml`, or as a `.quill` bundle. Any other file in its place, a `.typ` file included, is refused with exit `2`.
 
