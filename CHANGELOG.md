@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.146.0 - 2026-12-02
+
+- refactor!: the Typst workspace export is a free function, not an Engine method
+- docs(migrations): the 0.146 guide's title names the render-location break too
+- feat(quill)!: a card has a body only where its kind declares `body:` (#2665)
+- docs(quills): keep renders and drafts beside the quill, and give -o a format
+- fix(docx): charged-ieee in Word: title across the columns, clickable references, heading numbers (#2659)
+- docs: the 0.145 to 0.146 migration guide for the default render location
+- fix(cli)!: a render with no -o never lands inside the quill directory
+- docs(quills): say where pack and build write, and how a verb finds its target
+- refactor(fixtures): name the memo fixture `sample_memo`
+- docs(quills): teach a quill as a directory, and quillkit's studio and pack verbs in place of the quiver
+- refactor(fixtures): name the memo fixture `memo`
+- fix(docx): keep a table's column gutter as the cell's right margin
+- fix(docx): write a colour outside sRGB as sRGB
+- fix(docx): keep a justified line that ends in a line break from stretching
+- build(deps): bump taiki-e/install-action (#2588)
+- chore(deps): bump toml from 0.8.23 to 1.2.1+spec-1.1.0 (#2532)
+- chore(deps): bump jsonschema from 0.61.2 to 0.63.1 (#2589)
+
 ## v0.145.1 - 2026-12-02
 
 Word export keeps a see-through fill or stroke see-through, and a heading a show rule sets inside a block keeps its Word heading style, so it stays in the navigation pane and a table of contents.
