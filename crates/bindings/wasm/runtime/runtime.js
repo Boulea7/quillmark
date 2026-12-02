@@ -445,6 +445,9 @@ function validateBackend(id, entry) {
 	return { load, formats };
 }
 
+/** `typstWorkspace`'s body, set by `Engine`'s static block, which alone reaches its clones. */
+let workspaceOf;
+
 export class Engine {
 	/**
 	 * The three caches below key on a descriptor's `load` thunk, the build's
@@ -710,22 +713,15 @@ export class Engine {
 		);
 	}
 
-	/**
-	 * @param {Quill} quill
-	 * @param {Document} doc
-	 * @param {{ standalone?: boolean }} [options]
-	 * @param {string} [today] the render date, `YYYY-MM-DD`
-	 * @returns {Promise<import('./runtime.d.ts').TypstWorkspace>}
-	 */
-	async typstWorkspace(quill, doc, options, today) {
-		rejectUnknownKeys(options, ['standalone'], 'typstWorkspace options');
-		return this.#withClones(
-			'engine.typstWorkspace(quill, doc)',
-			quill,
-			doc,
-			({ engine, quill: q, doc: d }) =>
-				engine.typstWorkspace(q, d, options?.standalone ?? undefined, today)
-		);
+	static {
+		workspaceOf = (engine, quill, doc, options, today) =>
+			engine.#withClones(
+				'typstWorkspace(engine, quill, doc)',
+				quill,
+				doc,
+				({ mod, engine: e, quill: q, doc: d }) =>
+					mod.typstWorkspace(e, q, d, options?.standalone ?? undefined, today)
+			);
 	}
 
 	/**
@@ -751,6 +747,22 @@ export class Engine {
  * Thin wrapper over a backend's live render session. The document clone it was
  * opened from has already been freed: the session retains what `update` needs.
  */
+/**
+ * @param {Engine} engine
+ * @param {Quill} quill
+ * @param {Document} doc
+ * @param {{ standalone?: boolean }} [options]
+ * @param {string} [today] the render date, `YYYY-MM-DD`
+ * @returns {Promise<import('./runtime.d.ts').TypstWorkspace>}
+ */
+export async function typstWorkspace(engine, quill, doc, options, today) {
+	if (!(engine instanceof Engine)) {
+		throw new TypeError('typstWorkspace(engine, quill, doc): engine is not an Engine');
+	}
+	rejectUnknownKeys(options, ['standalone'], 'typstWorkspace options');
+	return workspaceOf(engine, quill, doc, options, today);
+}
+
 export class LiveSession {
 	/**
 	 * @param {object} inner the render build's LiveSession, whose members the delegations below name

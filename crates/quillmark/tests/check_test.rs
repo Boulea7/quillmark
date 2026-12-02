@@ -1,5 +1,5 @@
 //! `Engine::check`, the one verdict every shell that checks a quill reports, and
-//! `Engine::typst_workspace`, the export the CLI shells hand a Typst user.
+//! `quillmark::typst::workspace`, the export the CLI shells hand a Typst user.
 
 #![cfg(feature = "typst")]
 
@@ -58,13 +58,10 @@ fn a_typst_workspace_holds_the_plate_and_a_standalone_one_its_files() {
     let doc = quill.seed_document();
     let engine = Engine::new();
     let date = common::test_date();
-    let ws = engine
-        .typst_workspace(&quill, &doc, date, false)
-        .expect("workspace");
+    let ws = quillmark::typst::workspace(&engine, &quill, &doc, date, false).expect("workspace");
     assert_eq!(ws.plate_file, "plate.typ");
-    let standalone = engine
-        .typst_workspace(&quill, &doc, date, true)
-        .expect("standalone");
+    let standalone =
+        quillmark::typst::workspace(&engine, &quill, &doc, date, true).expect("standalone");
     assert!(
         standalone
             .files

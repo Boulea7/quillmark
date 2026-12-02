@@ -46,7 +46,7 @@ fn check_passes_a_shipped_quill_and_gone_verbs_name_their_place() {
         ("info", "quill.schema"),
         ("schema", "quill.schema"),
         ("pack", "quill.toBundle()"),
-        ("workspace", "engine.typstWorkspace()"),
+        ("workspace", "typstWorkspace(engine, quill, doc)"),
     ] {
         let out = run(&[verb, quill.to_str().unwrap()]);
         let stderr = String::from_utf8_lossy(&out.stderr);
