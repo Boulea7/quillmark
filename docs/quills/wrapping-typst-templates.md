@@ -79,10 +79,10 @@ schema:
 ```
 
 ```sh
-npx quillkit render --blank -o reference.pdf
+npx quillkit render --blank -o ../reference.pdf
 ```
 
-This is the template's own page, drawn by the engine your quill will use. If it fails, the cause is the vendoring: a package, a font or an asset path. Keep the PDF. It is what the finished quill must print.
+This is the template's own page, drawn by the engine your quill will use. If it fails, the cause is the vendoring: a package, a font or an asset path. Keep the PDF, outside the quill so packing never carries it. It is what the finished quill must print.
 
 ## 3. Declare the arguments as fields
 
@@ -197,7 +197,7 @@ Three things in it are worth knowing:
 Render the quill's example and put it beside the reference from step 2:
 
 ```sh
-npx quillkit render -o compare
+npx quillkit render -o ../compare.pdf
 npx quillkit check --strict
 ```
 
