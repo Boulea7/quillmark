@@ -15,7 +15,6 @@ body:
     attributes:
       label: The .typ files
       description: Drag in a zip of the project, or paste `main.typ` if it is the whole document.
-      render: typst
     validations:
       required: true
   - type: textarea
