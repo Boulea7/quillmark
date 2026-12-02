@@ -38,7 +38,7 @@ The directory is the quill, and it is two files:
 
 The filled-in letter studio opens is the quill's **example document**. It has no file of its own: each field declares an `example:` in `Quill.yaml`, and the example document is the quill with every one of them filled in.
 
-`npx quillkit pack` packs the directory into one file, `letter-0.1.0.quill`, which carries the quill whole. Several quills, or several versions of one, sit in one directory as `quills/<name>/<version>/`: [Several quills](quillkit.md#several-quills) covers that layout.
+`npx quillkit pack` packs the directory into one file, `letter-0.1.0.quill`, written beside the directory, which carries the quill whole. Several quills, or several versions of one, sit in one directory as `quills/<name>/<version>/`: [Several quills](quillkit.md#several-quills) covers that layout.
 
 The next four steps read these files one idea at a time.
 

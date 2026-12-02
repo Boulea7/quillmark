@@ -28,12 +28,12 @@ npx quillkit studio --open
 | `quillkit check [<quill>] [docs…]` | render each quill's empty, blank and example documents, or check documents against a quill, and fail on an error or on a warning the example draws |
 | `quillkit render [<quill>] [doc.md]` | render one quill's example, its blank form or a document to a PDF, a Word file or PNGs, with no browser |
 | `quillkit studio [target]` | open studio on the target, and repaint whenever a file in it is saved |
-| `quillkit pack [target] [-o <dir>]` | pack one quill into `<name>-<version>.quill`, or a directory holding `quills/` into its packed set and index |
-| `quillkit build [target]` | write the studio site for the target into `dist/` |
+| `quillkit pack [target] [-o <file\|dir>]` | pack one quill into `<name>-<version>.quill` beside its directory, or a directory holding `quills/` into its packed set and index in the directory `-o` names |
+| `quillkit build [target] [-o <dir>]` | write the studio site for the target into `dist/`, or into the directory `-o` names, which for a lone quill sits outside the quill |
 | `quillkit preview` | serve the build in `dist/` the way a static host will |
 | `quillkit docs [page]` | print the reference pages an agent reads while it writes a quill |
 
-A target is a quill's directory, a `.quill` file, or a directory holding `quills/`. Studio watches a directory and shows a `.quill` file as it is. With no target, a verb acts on the working directory.
+A target is a quill's directory, a `.quill` file, or a directory holding `quills/`. Studio watches a directory and shows a `.quill` file as it is. With no target, a verb acts on the quill or the `quills/` directory the working directory is in.
 
 ## Several quills
 
