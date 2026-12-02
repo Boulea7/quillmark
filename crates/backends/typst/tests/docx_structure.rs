@@ -2567,3 +2567,59 @@ fn a_paragraph_that_breaks_into_the_next_column_keeps_its_own_indent() {
         );
     }
 }
+
+#[test]
+fn paragraphs_in_aligned_inline_boxes_keep_their_text_and_right_edge() {
+    let w = render(&format!(
+        r#"{PAGE}
+#show heading.where(level: 2): it => it.body
+#block[Meeting #box(width: 1fr)[#align(right)[#par[January]]]]
+#block[#heading(level: 2, outlined: false)[Role] #box(width: 1fr)[#align(right)[#par[Harbor]]]]
+#block[#heading(level: 2, outlined: false)[Prior]#linebreak()#box(width: 1fr)[#align(right)[#par[Separate]]]]
+#block[#heading(level: 2)[Listed] #box(width: 1fr)[#align(right)[#par[Details]]]]
+#block[Position #box(width: 1fr)[#align(right)[#par[First#h(36pt)Second]]]]
+"#,
+    ));
+    assert!(!w.has("docx::ink_dropped"), "{:?}", w.codes);
+    let xml = w.xml("word/document.xml");
+    let doc = roxmltree::Document::parse(&xml).expect("well-formed");
+    for (left, right) in [("Meeting", "January"), ("Role", "Harbor")] {
+        let row = doc
+            .descendants()
+            .filter(|p| p.has_tag_name("p"))
+            .find(|p| {
+                let text = |word| {
+                    p.descendants()
+                        .any(|t| t.has_tag_name("t") && t.text().is_some_and(|s| s.trim() == word))
+                };
+                text(left) && text(right)
+            })
+            .unwrap_or_else(|| {
+                panic!("{left} and {right} must share a paragraph: {:?}", w.texts())
+            });
+        let tab = row
+            .descendants()
+            .find(|n| n.has_tag_name("tab") && attr(*n, "val") == Some("right".into()))
+            .expect("right tab stop");
+        assert_eq!(attr(tab, "pos").as_deref(), Some("4800"));
+        assert!(
+            row.descendants()
+                .any(|n| n.has_tag_name("tab") && n.parent().is_some_and(|p| p.has_tag_name("r")))
+        );
+    }
+    par(&doc, "Prior");
+    par(&doc, "Separate");
+    assert_eq!(
+        val(par(&doc, "Listed"), "pStyle").as_deref(),
+        Some("Heading2")
+    );
+    par(&doc, "Details");
+
+    let with_internal_gap = par(&doc, "Position FirstSecond");
+    let stops: Vec<_> = with_internal_gap
+        .descendants()
+        .filter(|n| n.has_tag_name("tab"))
+        .filter_map(|n| attr(n, "val"))
+        .collect();
+    assert_eq!(stops, ["left", "left"]);
+}
