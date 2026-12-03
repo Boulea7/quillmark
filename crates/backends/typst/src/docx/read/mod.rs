@@ -264,71 +264,9 @@ pub(crate) fn read(
     let mut out = r.out;
     let origins = r.origins;
     let sizings = std::mem::take(&mut r.sizings);
-    attach_heading_boxes(&mut out, &r.boxes);
     normalize(&mut out, &Typst);
     measure_tables(&mut out, &origins, &sizings);
     out
-}
-
-/// A box with its own paragraph tag is a separate paragraph. A bare
-/// box following an unlisted heading along the same tagged flow supplies
-/// more inline content, unless a break or another element comes between.
-fn attach_heading_boxes(doc: &mut LayoutDoc, boxes: &HashMap<NodeId, u32>) {
-    for id in 0..doc.nodes.len() {
-        if !matches!(doc.nodes[id].kind, NodeKind::Block { .. }) {
-            continue;
-        }
-        let children = std::mem::take(&mut doc.nodes[id].children);
-        let mut kept = Vec::with_capacity(children.len());
-        let mut spaces = Vec::new();
-        let mut heading = None;
-        for child in children {
-            if let Some(h) = heading {
-                if let Child::Item(r) = child
-                    && matches!(&doc.item(r).kind, ItemKind::Text(t) if t.text.chars().all(char::is_whitespace))
-                {
-                    spaces.push(r);
-                    continue;
-                }
-                if let Child::Node(n) = child
-                    && boxes.contains_key(&n)
-                    && doc.subtree(n).into_iter().all(|m| {
-                        doc.nodes[m].kind.is_inline()
-                            || matches!(doc.nodes[m].kind, NodeKind::Align { .. })
-                    })
-                {
-                    for r in spaces.drain(..) {
-                        doc.pages[r.page as usize].items[r.index as usize].node = h;
-                        doc.nodes[h].children.push(Child::Item(r));
-                    }
-                    doc.nodes[n].parent = Some(h);
-                    doc.nodes[h].children.push(child);
-                    continue;
-                }
-            }
-            kept.extend(spaces.drain(..).map(Child::Item));
-            heading = match child {
-                Child::Node(n)
-                    if matches!(
-                        doc.nodes[n].kind,
-                        NodeKind::Heading {
-                            outlined: false,
-                            ..
-                        }
-                    ) && doc.nodes[n].children.iter().all(|c| match c {
-                        Child::Item(r) => matches!(doc.item(*r).kind, ItemKind::Text(_)),
-                        Child::Node(m) => doc.nodes[*m].kind.is_inline(),
-                    }) =>
-                {
-                    Some(n)
-                }
-                _ => None,
-            };
-            kept.push(child);
-        }
-        kept.extend(spaces.into_iter().map(Child::Item));
-        doc.nodes[id].children = kept;
-    }
 }
 
 impl Reader<'_> {
