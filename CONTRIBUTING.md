@@ -6,6 +6,11 @@
 - A bug: an issue from the bug form, with the smallest document that reproduces it.
 - Something your quill needed that `Quill.yaml` cannot declare: an issue from the Quill.yaml form, with what you tried and your workaround.
 - A change larger than a fix: open an issue before the pull request. Before 1.0 most releases change the API, so agree on the shape before building it.
+- A Typst file that comes out wrong in Word: comment in [the Word export discussion](https://github.com/birdorbs/quillmark/discussions/2651), or use the [Word export form](https://github.com/birdorbs/quillmark/issues/new?template=word-export.yml) with the `.typ` files and what `render` printed.
+
+## Word export
+
+The known gaps are issues labelled [`docx`](https://github.com/birdorbs/quillmark/labels/docx); [`good first issue`](https://github.com/birdorbs/quillmark/labels/good%20first%20issue) and [`help wanted`](https://github.com/birdorbs/quillmark/labels/help%20wanted) mark the ones open to a contributor. A fix keeps one rule: Word structure comes only from tags. A paragraph, heading, list, table or link target in the Word file is what an element tag Typst leaves in the frames, a probe the backend adds, or a hint the quill emits says it is; positions only fill in numbers. A fix that guesses structure from where ink sits or how a package spells it is declined. The rule and the designs it rejected are in [`prose/INVARIANTS.md` § Word export](prose/INVARIANTS.md#word-export).
 
 ## Setup
 

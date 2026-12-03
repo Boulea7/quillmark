@@ -50,7 +50,7 @@ describe('quillmark: the static surface, before init', () => {
     for (const name of EXEMPT.filter((n) => !CLASSES.includes(n))) {
       const value = runtime[name]
       if (typeof value === 'function')
-        expect(() => value({}), name).not.toThrow()
+        expect(() => Promise.resolve(value({})).catch(() => {}), name).not.toThrow()
       else if (value !== null && typeof value === 'object')
         expect(Object.isFrozen(value), name).toBe(true)
     }

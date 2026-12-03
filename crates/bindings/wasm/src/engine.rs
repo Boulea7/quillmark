@@ -51,14 +51,12 @@ export interface QuillCardUi {
     groups?: Record<string, QuillGroupUi>;
 }
 
-/** Body namespace for a card (main or named card kind). */
+/** A card kind's body. Present, the kind takes prose; absent, consumers
+ *  accept and store no body for it. */
 export interface QuillCardBody {
-    /** When false, consumers must not accept or store body content for this card kind. Defaults to true. */
-    enabled?: boolean;
-    /** What the body holds, for the writer. Never beside `enabled: false`. */
+    /** What the body holds, for the writer. */
     description?: string;
-    /** A made-up body in markdown, which `exampleDocument()` commits. Never
-     *  beside `enabled: false`. */
+    /** A made-up body in markdown, which `exampleDocument()` commits. */
     example?: string;
 }
 
@@ -127,6 +125,7 @@ export interface QuillCardSchema {
     description?: string;
     fields: Record<string, QuillFieldSchema>;
     ui?: QuillCardUi;
+    /** Present when the kind takes prose. */
     body?: QuillCardBody;
     /** What `seedCard` writes into a new card of this kind where the
      *  document's `$seed` carries no entry for it: the `$seed[kind]` shape, fields plus
@@ -614,48 +613,6 @@ impl Engine {
         to_ts_or_throw(&QuillCheck {
             covered: check.covered.iter().map(|c| c.to_string()).collect(),
             diagnostics: diags(check.diagnostics),
-        })
-    }
-
-    /// The files Typst's own tooling needs to compile `quill`'s plate against
-    /// `doc`'s data on `today`, with this engine's font library under `fonts/`:
-    /// `typst watch --root QUILL --package-path DIR/packages --font-path
-    /// DIR/fonts`. Under `standalone` the quill's own files are laid beside
-    /// them, so the directory compiles with Typst alone. Throws
-    /// `typst::wrong_backend` for a quill of another backend, and each plate
-    /// refusal a render raises.
-    #[wasm_bindgen(js_name = typstWorkspace)]
-    pub fn typst_workspace(
-        &self,
-        quill: &Quill,
-        doc: &Document,
-        standalone: Option<bool>,
-        today: Option<String>,
-    ) -> Result<Ts<TypstWorkspace>, JsValue> {
-        let workspace = self
-            .inner
-            .typst_workspace(
-                &quill.inner,
-                &doc.inner,
-                render_date(today)?,
-                standalone.unwrap_or(false),
-            )
-            .map_err(js_err)?;
-        to_ts_or_throw(&TypstWorkspace {
-            files: workspace
-                .files
-                .into_iter()
-                .map(|(path, bytes)| {
-                    let path = path
-                        .components()
-                        .map(|c| c.as_os_str().to_string_lossy().into_owned())
-                        .collect::<Vec<_>>()
-                        .join("/");
-                    (path, serde_bytes::ByteBuf::from(bytes))
-                })
-                .collect(),
-            plate_file: workspace.plate_file,
-            warnings: diags(workspace.warnings),
         })
     }
 
@@ -3270,4 +3227,46 @@ struct PageSize {
     width_pt: f32,
     #[serde(rename = "heightPt")]
     height_pt: f32,
+}
+
+/// The files Typst's own tooling needs to compile `quill`'s plate against
+/// `doc`'s data on `today`, with `engine`'s font library under `fonts/`:
+/// `typst watch --root QUILL --package-path DIR/packages --font-path
+/// DIR/fonts`. Under `standalone` the quill's own files are laid beside
+/// them, so the directory compiles with Typst alone. Throws
+/// `typst::wrong_backend` for a quill of another backend, and each plate
+/// refusal a render raises.
+#[cfg(feature = "render")]
+#[wasm_bindgen(js_name = typstWorkspace)]
+pub fn typst_workspace(
+    engine: &Engine,
+    quill: &Quill,
+    doc: &Document,
+    standalone: Option<bool>,
+    today: Option<String>,
+) -> Result<Ts<TypstWorkspace>, JsValue> {
+    let workspace = quillmark::typst::workspace(
+        &engine.inner,
+        &quill.inner,
+        &doc.inner,
+        render_date(today)?,
+        standalone.unwrap_or(false),
+    )
+    .map_err(js_err)?;
+    to_ts_or_throw(&TypstWorkspace {
+        files: workspace
+            .files
+            .into_iter()
+            .map(|(path, bytes)| {
+                let path = path
+                    .components()
+                    .map(|c| c.as_os_str().to_string_lossy().into_owned())
+                    .collect::<Vec<_>>()
+                    .join("/");
+                (path, serde_bytes::ByteBuf::from(bytes))
+            })
+            .collect(),
+        plate_file: workspace.plate_file,
+        warnings: diags(workspace.warnings),
+    })
 }

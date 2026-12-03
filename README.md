@@ -50,7 +50,7 @@ The Records Portal replaces the shared drive for official records on 1 April 202
 - **Two backends**: Typst typesets new pages; `acroform` fills the fields of an existing PDF form.
 - **Written by people or by LLMs**: the schema emits a JSON Schema for the document an LLM writes as JSON, and validation reports diagnostics with machine-readable codes at document paths.
 
-[Try it in the browser](https://play.quillmark.dev/): edit a document and watch the page re-render.
+[Try it in the browser](https://play.quillmark.dev/): edit a document and watch the page re-render. [Why Quillmark](https://quillmark.dev/getting-started/why/) says what it gives you over a Typst template, a Word template or a PDF library, and when it is the wrong tool.
 
 To write a quill of your own, lay one with [quillkit](https://github.com/birdorbs/quillmark-js/tree/main/packages/quillkit) and open it in studio, a form beside the live page. [Creating Quills](https://quillmark.dev/quills/creating-quills/) walks through it:
 

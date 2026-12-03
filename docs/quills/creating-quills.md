@@ -61,6 +61,8 @@ quill:
 schema:
   main:
     description: A letter from one person to another.
+    body:
+      description: The letter, as plain paragraphs.
     fields:
       sender:
         type: text
@@ -90,7 +92,7 @@ The plate reads the document through the helper package, imported `as qm`:
 
 - **`qm.data`** holds the document's values. Use it to compute: `qm.data.recipient != ""` tests whether a recipient was given.
 - **`qm.ink(qm.data, "sender")`** prints a field. Text printed this way stays linked to its field, which is what lets a click on the page in studio find the field.
-- **`$body`** is the Markdown under the document's fields.
+- **`$body`** is the Markdown under the document's fields. It is there because `main` declares `body:`; a quill with no prose, such as a certificate or a form, leaves `body:` out.
 
 A field nobody filled in arrives as its **blank**: `""` for text. The plate checks for it, so an empty letter prints no stray "Dear ,". Every plate has to render a document with every field blank, because that is the document an author starts from.
 
@@ -208,16 +210,18 @@ npx quillkit check
 `quillkit render` writes a quill's page to a file with no browser, which suits scripts:
 
 ```sh
-npx quillkit render                    # the example document, as letter.pdf
+npx quillkit render                    # the example document, as ../letter.pdf
 npx quillkit render --blank -f png     # the blank document, one PNG per page
 ```
 
-The native `quillmark` CLI renders and checks the same way, and needs no Node. [Install it](../cli/reference.md#installation), save a document from studio's **Edit source** view as `draft.md`, then from the quill's directory:
+The native `quillmark` CLI renders and checks the same way, and needs no Node. [Install it](../cli/reference.md#installation), save a document from studio's **Edit source** view as `draft.md` beside the `letter/` directory, then from there:
 
 ```sh
-quillmark render . draft.md -o letter.pdf
-quillmark check --strict --regions . draft.md
+quillmark render letter draft.md
+quillmark check --strict --regions letter draft.md
 ```
+
+A render with no `-o` never lands inside the quill directory, and `pack` carries every file in it, so keep documents and renders beside the quill.
 
 `check --regions` lists each field the document fills that no click on the page can reach: a field the plate never prints, or prints without `qm.ink` or `qm.region`. See the [CLI Reference](../cli/reference.md).
 

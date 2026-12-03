@@ -155,25 +155,9 @@ impl Engine {
         Ok(self.resolve_backend(quill)?.supported_formats())
     }
 
-    /// The files Typst's own tooling needs to compile `quill`'s plate against
-    /// `doc`'s data on `today`, with this engine's font library in `fonts/`
-    /// ([`quillmark_typst::workspace::workspace`]). Under `standalone` the
-    /// quill's own files are laid beside them, so the directory compiles with
-    /// Typst alone ([`quillmark_typst::workspace::standalone`]).
     #[cfg(feature = "typst")]
-    pub fn typst_workspace(
-        &self,
-        quill: &Quill,
-        doc: &Document,
-        today: CalendarDate,
-        standalone: bool,
-    ) -> Result<quillmark_typst::workspace::Workspace, RenderError> {
-        let data = quill.compile_checked(doc, today)?;
-        if standalone {
-            quillmark_typst::workspace::standalone(quill, &data, &self.library)
-        } else {
-            quillmark_typst::workspace::workspace(quill, &data, &self.library)
-        }
+    pub(crate) fn font_library(&self) -> &quillmark_typst::FontLibrary {
+        &self.library
     }
 
     /// The text faces a `font_family` mark may set in a session of `quill`:

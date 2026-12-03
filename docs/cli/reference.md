@@ -57,7 +57,7 @@ quillmark render [OPTIONS] <QUILL_PATH> [MARKDOWN_FILE]
 
 **Output:** each file written prints as its path, one per line, on stdout. Warnings and errors go to stderr, so `quillmark render ./my-quill input.md -o - > out.pdf` writes a valid PDF.
 
-**Warnings:** `render` prints the parse warnings, then each warning for input the page leaves out — an undeclared key (`validation::unknown_field`), a card no kind claims, a body under `body.enabled: false`, a stranded variant cell, elements or characters past `max:` — then the backend's. A render that fails prints its warnings ahead of its errors, among them the backend's from loading the quill, which a failed compile still carries. Those explain an error naming only a missing file: a package skipped for its manifest warns `typst::package_manifest`, and an import of it fails as `typst::file_not_found`.
+**Warnings:** `render` prints the parse warnings, then each warning for input the page leaves out — an undeclared key (`validation::unknown_field`), a card no kind claims, a body on a card whose kind declares no `body:`, a stranded variant cell, elements or characters past `max:` — then the backend's. A render that fails prints its warnings ahead of its errors, among them the backend's from loading the quill, which a failed compile still carries. Those explain an error naming only a missing file: a package skipped for its manifest warns `typst::package_manifest`, and an import of it fails as `typst::file_not_found`.
 
 **Pages:** `svg` and `png` render one artifact per page. A multi-page document writes one numbered file per page — `out.svg` becomes `out-1.svg`, `out-2.svg`, … — so no unnumbered file claims to be the whole document. `-o -` carries one artifact and refuses a multi-page render.
 
@@ -147,7 +147,7 @@ A removed command exits `2` and names its replacement:
 | `quillmark validate <quill>` | `quillmark check <quill>` |
 | `quillmark schema <quill>`, `quillmark info <quill>` | `quill.schema` in the `quillmark` library on npm or PyPI |
 | `quillmark pack <quill>` | `quill.toBundle()` in the `quillmark` library on npm |
-| `quillmark workspace <quill>` | `engine.typstWorkspace()` in the `quillmark` library on npm |
+| `quillmark workspace <quill>` | `typstWorkspace(engine, quill, doc)` in the `quillmark` library on npm |
 
 `render` refuses `--stdout` (give `-o -`), `--quiet` (`--json` prints the report alone) and `--output-data` (`Quill::compile_data` in Rust, `quill.compileData` in the npm package), each naming its replacement.
 

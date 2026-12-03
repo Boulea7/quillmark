@@ -11,6 +11,7 @@ import path from 'node:path'
 import vm from 'node:vm'
 import {
   Engine,
+  typstWorkspace,
   DocumentWriter,
   CardWriter,
   DocumentReader,
@@ -104,6 +105,7 @@ describe('quillmark: DocumentWriter / CardWriter (bind the quill once)', () => {
 
 schema:
   main:
+    body:
     fields:
       subject:
         type: richtext
@@ -380,6 +382,7 @@ describe('quillmark: DocumentReader (the schema-plane read)', () => {
 
 schema:
   main:
+    body:
     fields:
       subject:
         type: richtext
@@ -582,6 +585,7 @@ describe('quillmark: reader.resolve (the resolved-value view)', () => {
 
 schema:
   main:
+    body:
     fields:
       title:
         type: text
@@ -1017,6 +1021,7 @@ A single line of body ink.`
   description: no backend registered
 schema:
   main:
+    body:
     fields:
       title:
         type: text
@@ -1589,6 +1594,7 @@ typst:
 
 schema:
   main:
+    body:
     fields:
       issued: { type: date, default: today }
 `
@@ -1681,10 +1687,10 @@ describe('quillmark: the check and the Typst export', () => {
     const engine = new Engine()
     const quill = makeRuntimeQuill()
     const doc = Document.parse(TEST_MARKDOWN)
-    const ws = await engine.typstWorkspace(quill, doc)
+    const ws = await typstWorkspace(engine, quill, doc)
     expect(ws.plateFile).toBe('plate.typ')
     expect(Object.keys(ws.files).some((p) => p.startsWith('packages/local/quillmark-helper/'))).toBe(true)
-    const standalone = await engine.typstWorkspace(quill, doc, { standalone: true })
+    const standalone = await typstWorkspace(engine, quill, doc, { standalone: true })
     expect(standalone.files['plate.typ']).toBeInstanceOf(Uint8Array)
   }, 120000)
 

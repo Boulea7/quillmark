@@ -1,4 +1,10 @@
 contact_links:
+  - name: A Typst file that breaks the Word export
+    url: https://github.com/birdorbs/quillmark/discussions/2651
+    about: The quick way. Comment with the .typ file and what looked wrong in Word.
+  - name: Questions and ideas
+    url: https://github.com/birdorbs/quillmark/discussions
+    about: Ask, or say what should change before the 1.0 freeze.
   - name: Documentation
     url: https://quillmark.dev/
     about: Guides for writing documents, building quills, and integrating Quillmark.

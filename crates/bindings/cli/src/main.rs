@@ -52,7 +52,7 @@ const GONE: &[(&str, &str)] = &[
     ),
     (
         "workspace",
-        "call engine.typstWorkspace() in the quillmark library on npm",
+        "call typstWorkspace(engine, quill, doc) in the quillmark library on npm",
     ),
 ];
 

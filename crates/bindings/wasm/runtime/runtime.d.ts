@@ -402,7 +402,7 @@ export interface QuillCheck {
 	diagnostics: Diagnostic[];
 }
 
-/** {@link Engine.typstWorkspace}'s files, each by its path from the workspace directory. */
+/** {@link typstWorkspace}'s files, each by its path from the workspace directory. */
 export interface TypstWorkspace {
 	files: Record<string, Uint8Array>;
 	/** The plate's path from the quill root. */
@@ -550,21 +550,24 @@ export declare class Engine {
 	 * as on {@link open}.
 	 */
 	check(quill: Quill, today?: string): Promise<QuillCheck>;
-
-	/**
-	 * The files Typst's own tooling needs to compile `quill`'s plate against
-	 * `doc`'s data, with this engine's font library under `fonts/`. Under
-	 * `standalone` the quill's own files are laid beside them, so the directory
-	 * compiles with Typst alone. Rejects `typst::wrong_backend` for a quill of
-	 * another backend. `today` reads as on {@link open}.
-	 */
-	typstWorkspace(
-		quill: Quill,
-		doc: Document,
-		options?: { standalone?: boolean },
-		today?: string
-	): Promise<TypstWorkspace>;
 }
+
+/**
+ * The files Typst's own tooling needs to compile `quill`'s plate against
+ * `doc`'s data, with `engine`'s font library under `fonts/`. Under
+ * `standalone` the quill's own files are laid beside them, so the directory
+ * compiles with Typst alone. Rejects `typst::wrong_backend` for a quill of
+ * another backend. `today` reads as on {@link Engine.open}. A free function
+ * rather than an `Engine` method, since `Engine` carries only what every
+ * backend does.
+ */
+export declare function typstWorkspace(
+	engine: Engine,
+	quill: Quill,
+	doc: Document,
+	options?: { standalone?: boolean },
+	today?: string
+): Promise<TypstWorkspace>;
 
 /**
  * Iterative render session over a compiled snapshot. `free()` when done.

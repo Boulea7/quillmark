@@ -179,6 +179,7 @@ describe('Quill.fromTree + engine.render', () => {
 
 schema:
   main:
+    body:
     fields:
       notes:
         type: array
@@ -1255,6 +1256,7 @@ typst:
 
 schema:
   main:
+    body:
     description: The main card schema
     fields:
       title:
@@ -1262,6 +1264,7 @@ schema:
         description: The title
 
   indorsement:
+    body:
     description: Indorsement
     fields:
       signature_block:
@@ -1327,13 +1330,12 @@ typst:
 
 schema:
   main:
+    body:
     fields:
       title:
         type: text
 
   skills:
-    body:
-      enabled: false
     fields:
       items:
         type: array
@@ -1361,6 +1363,7 @@ describe('quill.validate', () => {
 
 schema:
   main:
+    body:
     fields:
       title:
         type: text
@@ -1423,6 +1426,7 @@ typst:
 
 schema:
   main:
+    body:
     fields:
       title:
         type: text
